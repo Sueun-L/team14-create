@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>바이브 코딩 발표 자료</title>
+<style>
+    :root {
+      --bg: #0b1020;
+      --bg-2: #111827;
+      --panel: rgba(255, 255, 255, 0.92);
+      --ink: #111827;
+      --muted: #4b5563;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --accent: #06b6d4;
+      --green: #16a34a;
+      --orange: #f97316;
+      --red: #dc2626;
+      --line: rgba(17, 24, 39, 0.14);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+      --radius: 28px;
+      --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(37, 99, 235, 0.28), transparent 30%),
+        radial-gradient(circle at 82% 20%, rgba(6, 182, 212, 0.22), transparent 28%),
+        linear-gradient(135deg, var(--bg), var(--bg-2));
+      font-family: var(--font);
+      color: var(--ink);
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3.2vh 3.2vw;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 3.2vh 3.2vw 7.8vh 3.2vw;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 4vw, 62px);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(245, 248, 255, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: enter 420ms ease both;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateX(24px) scale(0.992); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      width: 44vw;
+      height: 44vw;
+      right: -18vw;
+      top: -22vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.16), rgba(37, 99, 235, 0.02) 62%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      left: clamp(22px, 3.2vw, 48px);
+      bottom: clamp(20px, 2.4vw, 38px);
+      width: 92px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      opacity: 0.8;
+    }
+
+    .topline {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      font-size: clamp(14px, 1.15vw, 19px);
+    }
+
+    .kicker {
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: clamp(13px, 1vw, 17px);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+      letter-spacing: -0.045em;
+      word-break: keep-all;
+    }
+
+    h1 {
+      font-size: clamp(38px, 5.1vw, 78px);
+      line-height: 1.06;
+      color: #0f172a;
+      max-width: 1180px;
+      word-break: keep-all;
+      overflow-wrap: normal;
+      line-break: strict;
+    }
+
+    h2 {
+      font-size: clamp(30px, 3.35vw, 54px);
+      line-height: 1.12;
+      color: #0f172a;
+      margin-bottom: clamp(24px, 3vh, 36px);
+      white-space: nowrap;
+      word-break: keep-all;
+      overflow-wrap: normal;
+      line-break: strict;
+    }
+
+    h3 {
+      font-size: clamp(23px, 2.1vw, 34px);
+      line-height: 1.25;
+      color: #1f2937;
+      margin-bottom: 12px;
+    }
+
+    p, li {
+      font-size: clamp(20px, 1.85vw, 32px);
+      line-height: 1.52;
+      color: #263244;
+      word-break: keep-all;
+      overflow-wrap: normal;
+      line-break: strict;
+    }
+
+    .lead {
+      margin-top: 24px;
+      max-width: 980px;
+      font-size: clamp(24px, 2.25vw, 38px);
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .subtitle {
+      margin-top: 24px;
+      color: #475569;
+      font-weight: 700;
+      font-size: clamp(21px, 1.8vw, 30px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(18px, 2vw, 30px);
+      align-items: stretch;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: clamp(22px, 2.6vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.74);
+      box-shadow: 0 10px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .card strong {
+      color: #0f172a;
+    }
+
+    .note {
+      margin-top: 24px;
+      padding: 20px 24px;
+      border-left: 7px solid var(--primary);
+      border-radius: 18px;
+      background: rgba(37, 99, 235, 0.08);
+      color: #1e3a8a;
+      font-size: clamp(19px, 1.55vw, 26px);
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .quote {
+      padding: clamp(24px, 3vw, 42px);
+      border-radius: 26px;
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.24);
+      font-size: clamp(24px, 2.45vw, 42px);
+      line-height: 1.42;
+      font-weight: 800;
+    }
+
+    .quote small {
+      display: block;
+      margin-top: 18px;
+      color: #bfdbfe;
+      font-size: clamp(16px, 1.2vw, 22px);
+      font-weight: 700;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.11);
+      color: #1e40af;
+      font-size: clamp(16px, 1.25vw, 22px);
+      font-weight: 900;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      font-size: clamp(17px, 1.45vw, 25px);
+    }
+
+    .table th, .table td {
+      padding: clamp(14px, 1.55vw, 22px);
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      line-height: 1.45;
+    }
+
+    .table th {
+      background: rgba(37, 99, 235, 0.1);
+      color: #1e3a8a;
+      font-weight: 900;
+    }
+
+    .table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      align-items: center;
+    }
+
+    .step {
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 22px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(6, 182, 212, 0.1));
+      border: 1px solid rgba(37, 99, 235, 0.16);
+    }
+
+    .step .num {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+
+    .step p {
+      font-size: clamp(17px, 1.3vw, 23px);
+      font-weight: 800;
+      color: #1f2937;
+      line-height: 1.34;
+    }
+
+    .big-number {
+      font-size: clamp(58px, 7vw, 112px);
+      font-weight: 950;
+      line-height: 1;
+      letter-spacing: -0.07em;
+      color: var(--primary);
+    }
+
+    .footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      color: #64748b;
+      font-size: clamp(13px, 1vw, 17px);
+      font-weight: 700;
+    }
+
+    .cite {
+      color: #2563eb;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .footnote-ref {
+      color: #2563eb;
+      font-weight: 900;
+      font-size: 8pt;
+      vertical-align: super;
+      line-height: 0;
+      margin-left: 2px;
+    }
+
+    .source-note {
+      margin-top: 18px;
+      color: #64748b;
+      font-size: clamp(12px, 0.72vw, 15px);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .team-label {
+      position: absolute;
+      left: clamp(28px, 4vw, 62px);
+      bottom: clamp(28px, 4vw, 58px);
+      z-index: 2;
+      color: #475569;
+      font-weight: 900;
+      font-size: clamp(15px, 1.15vw, 20px);
+      letter-spacing: -0.03em;
+    }
+
+    .nav {
+      position: fixed;
+      left: 3.2vw;
+      right: 3.2vw;
+      bottom: 2.1vh;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255, 255, 255, 0.9);
+      z-index: 10;
+      user-select: none;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      height: 42px;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 900;
+      backdrop-filter: blur(12px);
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      max-width: 560px;
+      height: 8px;
+      margin: 0 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #60a5fa, #22d3ee);
+      border-radius: 999px;
+      transition: width 240ms ease;
+    }
+
+    .counter {
+      min-width: 72px;
+      text-align: right;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-row {
+      display: flex;
+      gap: 18px;
+      margin-top: 34px;
+      align-items: center;
+    }
+
+    .logo {
+      width: 82px;
+      height: 82px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      background: #111827;
+      color: #fff;
+      font-size: 34px;
+      font-weight: 950;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.22);
+    }
+
+    .logo.wiki {
+      background: #f8fafc;
+      color: #111827;
+      border: 1px solid rgba(17, 24, 39, 0.18);
+      font-family: Georgia, serif;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(22px, 3vw, 48px);
+      align-items: center;
+    }
+
+    .diagram {
+      position: relative;
+      min-height: 420px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.23);
+      color: #fff;
+      padding: 34px;
+    }
+
+    .diagram::before {
+      content: "";
+      position: absolute;
+      inset: 30px;
+      border: 2px dashed rgba(255, 255, 255, 0.26);
+      border-radius: 24px;
+    }
+
+    .bubble {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      text-align: center;
+      padding: 18px;
+      font-weight: 950;
+      line-height: 1.25;
+      backdrop-filter: blur(8px);
+    }
+
+    .bubble.one { left: 54px; top: 58px; }
+    .bubble.two { right: 58px; top: 104px; background: rgba(6, 182, 212, 0.24); }
+    .bubble.three { left: 44%; bottom: 56px; transform: translateX(-50%); background: rgba(37, 99, 235, 0.28); }
+
+    .warning {
+      border-left-color: var(--orange);
+      background: rgba(249, 115, 22, 0.1);
+      color: #9a3412;
+    }
+
+    .safe {
+      border-left-color: var(--green);
+      background: rgba(22, 163, 74, 0.1);
+      color: #166534;
+    }
+
+    .danger {
+      border-left-color: var(--red);
+      background: rgba(220, 38, 38, 0.08);
+      color: #991b1b;
+    }
+
+    .ending h1 {
+      max-width: 1280px;
+      font-size: clamp(28px, 3.1vw, 46px);
+      line-height: 1.14;
+      white-space: nowrap;
+    }
+
+    .slide:first-child h1 {
+      max-width: 1280px;
+      font-size: clamp(36px, 4.5vw, 70px);
+      white-space: nowrap;
+    }
+
+    .refs {
+      font-size: clamp(16px, 1.25vw, 21px);
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .refs a {
+      color: #1d4ed8;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      .slide { inset: 2vh 2vw 8.8vh 2vw; padding: 26px; }
+      .grid, .grid.three, .split, .flow { grid-template-columns: 1fr; }
+      .flow { gap: 10px; }
+      .step { min-height: auto; }
+      .diagram { min-height: 320px; }
+      .bubble { width: 118px; height: 118px; font-size: 15px; }
+      p, li { font-size: 19px; }
+      h2 { white-space: normal; font-size: 28px; }
+      .slide:first-child h1, .ending h1 { white-space: normal; font-size: 34px; }
+      .table { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+<main aria-live="polite" class="deck">
+<section class="slide active" data-title="제목">
+<div class="content">
+<div class="kicker">Vibe Coding</div>
+<h1>바이브 코딩: AI와 함께 만드는 새로운 개발 방식</h1>
+<div aria-label="자료 주제 아이콘" class="logo-row">
+<div class="logo wiki">W</div>
+<div class="logo">LLM</div>
+<div class="logo" style="background:linear-gradient(135deg,#2563eb,#06b6d4);">AI</div>
+</div>
+</div>
+<div class="team-label">AI와비즈니스애플리케이션 14팀</div></section>
+<section class="slide" data-title="발표 흐름">
+<div class="topline"><span>발표 목표</span><span>02 / 15</span></div>
+<div class="content">
+<h2>오늘의 핵심 질문</h2>
+<div class="grid three">
+<div class="card"><h3>무엇인가?</h3><p>바이브 코딩은 LLM에 자연어 프롬프트를 입력하여 문제를 해결하는 AI 기반 프로그래밍 방식입니다.</p></div>
+<div class="card"><h3>왜 주목받는가?</h3><p>코드를 한 줄씩 작성하기보다 AI가 생성한 결과를 안내·검토·수정하는 개발 방식으로 역할이 이동하기 때문입니다.</p></div>
+<div class="card"><h3>어떻게 써야 하는가?</h3><p>빠른 시도와 프로토타입에는 유용하지만, 책임 있는 검토와 테스트 없이는 위험이 커질 수 있습니다.</p></div>
+</div>
+</div>
+</section>
+<section class="slide" data-title="정의">
+<div class="topline"><span>개념 정의</span><span>03 / 15</span></div>
+<div class="content split">
+<div>
+<h2>바이브 코딩의 정의</h2>
+<p>바이브 코딩은 <strong>대형 언어 모델(LLM)</strong>에 프롬프트를 입력하여 코드를 생성하고, 그 결과를 실행·수정하면서 문제를 해결하는 방식입니다. 핵심 입력은 정교한 코드 문법이 아니라 사용자가 설명하는 목표와 피드백입니다.</p>
+<div class="note">즉, “무엇을 만들고 싶은가”를 자연어로 설명하고, AI가 만든 결과를 반복적으로 개선하는 개발 접근입니다.</div>
+</div>
+<div aria-hidden="true" class="diagram">
+<div class="bubble one">자연어<br/>프롬프트</div>
+<div class="bubble two">AI 코드<br/>생성</div>
+<div class="bubble three">실행·검토<br/>수정</div>
+</div>
+</div>
+</section>
+<section class="slide" data-title="등장 배경">
+<div class="topline"><span>등장 배경</span><span>04 / 15</span></div>
+<div class="content">
+<h2>LLM과 자연어 기반 개발</h2>
+<div class="grid">
+<div class="card"><h3>기술적 배경</h3><p>LLM은 인간 언어와 프로그래밍 언어 모두를 해석하고 생성할 수 있어, 사용자의 요구를 작동 가능한 코드 형태로 바꾸는 데 활용됩니다.</p></div>
+<div class="card"><h3>개발 문화의 변화</h3><p>개발자는 구현 세부 문법에만 집중하기보다 목표를 설명하고, 결과를 테스트하며, 다음 지시를 설계하는 역할을 맡게 됩니다.</p></div>
+</div>
+<div class="pill-row">
+<span class="pill">생성형 AI</span><span class="pill">코딩 에이전트</span><span class="pill">자연어 인터페이스</span><span class="pill">빠른 프로토타입</span>
+</div>
+</div>
+</section>
+<section class="slide" data-title="카파시와 용어 확산">
+<div class="topline"><span>용어의 시작</span><span>05 / 15</span></div>
+<div class="content">
+<h2>안드레아 카파시와 용어의 확산</h2>
+<div class="quote">“코드가 있다는 것조차 잊어버리는” 방식의 코딩
+          <small>안드레아 카파시의 2025년 2월 발언으로 알려진 바이브 코딩의 대표적 설명</small>
+</div>
+<p class="lead">이 용어는 2025년 2월 안드레아 카파시<span class="footnote-ref">[1]</span>에 의해 소개되었고, 이후 AI 기반 개발 방식을 설명하는 신조어로 확산되었습니다.</p>
+<div class="source-note">[1] 안드레아 카파시: OpenAI 공동 창립자이자 전 Tesla AI 리더로 알려진 인물</div></div>
+</section>
+<section class="slide" data-title="기존 개발과 비교">
+<div class="topline"><span>방식 비교</span><span>06 / 15</span></div>
+<div class="content">
+<h2>기존 프로그래밍과 바이브 코딩</h2>
+<table aria-label="기존 프로그래밍과 바이브 코딩 비교표" class="table">
+<thead><tr><th>구분</th><th>기존 프로그래밍</th><th>바이브 코딩</th></tr></thead>
+<tbody>
+<tr><td>주요 입력</td><td>프로그래밍 언어의 정확한 코드</td><td>자연어 프롬프트와 반복 피드백</td></tr>
+<tr><td>사용자 역할</td><td>설계자, 구현자, 디버거</td><td>프롬프트 작성자, 가이드, 테스터, 검토자</td></tr>
+<tr><td>장점</td><td>코드 이해와 통제력이 높음</td><td>초기 제작 속도와 접근성이 높음</td></tr>
+<tr><td>주의점</td><td>학습 곡선이 높고 시간이 걸림</td><td>코드 이해 부족과 품질 편차가 발생할 수 있음</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="slide" data-title="워크플로">
+<div class="topline"><span>작동 방식</span><span>07 / 15</span></div>
+<div class="content">
+<h2>설명·생성·실행·피드백의 반복 구조</h2>
+<div aria-label="바이브 코딩 반복 절차" class="flow">
+<div class="step"><div class="num">1</div><p>목표를 자연어로 설명</p></div>
+<div class="step"><div class="num">2</div><p>AI가 초기 코드 생성</p></div>
+<div class="step"><div class="num">3</div><p>실행 결과를 관찰</p></div>
+<div class="step"><div class="num">4</div><p>오류와 개선점을 피드백</p></div>
+<div class="step"><div class="num">5</div><p>완성까지 반복</p></div>
+</div>
+<div class="note">사용자는 AI가 생성한 코드를 테스트하고 수정하도록 안내하면서 결과를 개선해 나갑니다.</div>
+</div>
+</section>
+<section class="slide" data-title="역할 변화">
+<div class="topline"><span>개발자 역할</span><span>08 / 15</span></div>
+<div class="content split">
+<div>
+<h2>타이핑 중심에서 판단 중심으로의 역할 전환</h2>
+<p>LLM이 코드를 생성하면서 프로그래머의 역할은 코드를 직접 타이핑하는 것에서 AI와 소통하고, 생성 코드를 테스트·수정·가이드하는 방향으로 변화합니다.</p>
+</div>
+<div class="grid" style="grid-template-columns:1fr;">
+<div class="card"><h3>프롬프트 설계</h3><p>요구사항을 명확한 언어로 구조화합니다.</p></div>
+<div class="card"><h3>검증과 책임</h3><p>실행 결과, 보안, 유지보수성을 사람이 판단합니다.</p></div>
+</div>
+</div>
+</section>
+<section class="slide" data-title="비개발자의 가능성">
+<div class="topline"><span>접근성 확대</span><span>09 / 15</span></div>
+<div class="content">
+<h2>아이디어 기반 개인화 소프트웨어 제작 가능성</h2>
+<div class="grid">
+<div class="card"><div class="big-number">1</div><h3>개인화 도구</h3><p>비개발자도 자신의 필요에 맞춘 작은 앱이나 자동화 도구를 실험할 수 있습니다. 이러한 사례는 “한 사람을 위한 소프트웨어”라는 관점으로 이해할 수 있습니다.</p></div>
+<div class="card"><div class="big-number">2</div><h3>학습 진입 장벽 완화</h3><p>초보자는 문법을 모두 익히기 전에도 목표를 설명하고 결과를 보며 개발 사고를 배울 수 있습니다.</p></div>
+</div>
+</div>
+</section>
+<section class="slide" data-title="장점">
+<div class="topline"><span>주요 장점</span><span>10 / 15</span></div>
+<div class="content">
+<h2>프로토타입 제작과 접근성 확대</h2>
+<div class="grid three">
+<div class="card"><h3>프로토타입 제작</h3><p>바이브 코딩은 빠르게 시제품을 만드는 데 적합할 수 있습니다.</p></div>
+<div class="card"><h3>비개발자 접근성</h3><p>비개발자도 자신의 목적에 맞춘 소프트웨어를 만들 수 있다는 가능성이 제시됩니다.</p></div>
+<div class="card"><h3>개인화 소프트웨어</h3><p>케빈 루스의 사례처럼 개인의 필요에 맞춘 작은 도구 제작 가능성이 언급됩니다.</p></div>
+</div>
+<div class="note safe">다만 이러한 가능성은 결과물의 정확성, 오류 가능성, 사용자의 이해 수준과 함께 검토되어야 합니다.</div>
+</div>
+</section>
+<section class="slide" data-title="한계">
+<div class="topline"><span>한계와 위험</span><span>11 / 15</span></div>
+<div class="content">
+<h2>작동과 이해의 차이</h2>
+<div class="quote">코드를 완전히 이해하지 못한 채 받아들이는 문제<small>바이브 코딩의 핵심 쟁점</small></div>
+<div class="note warning">사용자는 생성된 코드를 충분히 이해하지 못한 상태에서 수용할 수 있으며, 이로 인해 오류와 유지보수 문제가 발생할 수 있습니다.</div>
+</div>
+</section>
+<section class="slide" data-title="보안과 책임">
+<div class="topline"><span>한계와 위험</span><span>12 / 15</span></div>
+<div class="content">
+<h2>전문적·상용 환경에서의 위험</h2>
+<table aria-label="바이브 코딩의 한계와 위험" class="table"><thead><tr><th>구분</th><th>주요 내용</th><th>의미</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap;">디버깅</td><td>전문적 환경에서는 생성된 코드의 오류를 찾아 수정하는 과정이 중요합니다.</td><td>작동 여부만 확인하는 수준을 넘어 원인을 이해해야 합니다.</td></tr>
+<tr><td>유지<br>보수</td><td>사용자가 코드를 충분히 이해하지 못하면 이후 수정과 관리가 어려울 수 있습니다.</td><td>코드의 구조와 의도를 검토하는 과정이 필요합니다.</td></tr>
+<tr><td>보안</td><td>상용 환경에서는 보안 측면의 위험이 함께 고려되어야 합니다.</td><td>검증되지 않은 코드를 그대로 사용하는 방식은 위험할 수 있습니다.</td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="slide" data-title="한 사람을 위한 소프트웨어">
+<div class="topline"><span>개인화 사례</span><span>13 / 15</span></div>
+<div class="content split">
+<div>
+<h2>한 사람을 위한 소프트웨어</h2>
+<p>바이브 코딩은 비개발자도 자신에게 필요한 소프트웨어를 만들 수 있게 하는 방식으로 이해할 수 있습니다. 중요한 변화는 대규모 사용자를 위한 제품이 아니라 개인의 구체적인 필요를 해결하는 작은 도구 제작 가능성입니다.</p>
+<div class="note safe">바이브 코딩은 아이디어를 빠르게 구현해 보는 개인화된 실험 방식으로 이해할 수 있습니다.</div>
+</div>
+<div class="card">
+<h3>핵심 의미</h3>
+<p>사용자는 프로그래밍 문법을 모두 직접 작성하기보다, 만들고 싶은 기능을 자연어로 설명하고 생성된 결과를 확인하면서 필요한 방향으로 수정해 나갑니다.</p>
+</div>
+</div>
+</section><section class="slide" data-title="배포의 기술 지식">
+<div class="topline"><span>배포 단계</span><span>14 / 15</span></div>
+<div class="content">
+<h2>배포 단계에서 남는 기술 지식</h2>
+<table aria-label="배포 단계에서 필요한 기술 지식" class="table">
+<thead><tr><th>구분</th><th>주요 내용</th><th>발표에서의 의미</th></tr></thead>
+<tbody>
+<tr><td>서버<br>설정</td><td>생성된 코드를 실제 서비스로 운영하려면 서버 설정과 실행 환경을 이해해야 할 수 있습니다.</td><td>코드 생성만으로 서비스 운영 전체가 자동화되지는 않습니다.</td></tr>
+<tr><td>도메인 관리</td><td>웹에서 접근 가능한 형태로 공개하려면 주소와 연결 구조를 다루는 지식이 필요할 수 있습니다.</td><td>완성된 결과를 사용자에게 전달하는 단계도 개발 과정의 일부입니다.</td></tr>
+<tr><td>호스팅 이해</td><td>호스팅 서비스의 역할과 배포 절차를 이해해야 실제 사용 가능한 결과로 이어질 수 있습니다.</td><td>바이브 코딩의 편리함과 별개로 기본적인 기술 판단은 남습니다.</td></tr>
+</tbody>
+</table>
+</div>
+</section><section class="slide ending" data-title="마무리">
+<div class="topline"><span>마무리</span><span>15 / 15</span></div>
+<div class="content">
+<div class="kicker">Conclusion</div>
+<h1>책임감 있는 바이브 코딩의 실천 원칙</h1>
+<p class="lead">바이브 코딩은 접근성과 속도를 높이는 개발 방식이지만 코드 이해, 오류 검토, 유지보수, 보안 위험을 함께 고려해야 하는 방식입니다.</p>
+<div class="refs"><p><strong>참고 자료</strong></p><p>한국어 위키백과, 「바이브 코딩」</p></div>
+</div>
+</section>
+</main>
+<nav aria-label="프레젠테이션 조작" class="nav">
+<div class="controls">
+<button aria-label="이전 슬라이드" class="btn" id="prevBtn" type="button">이전</button>
+<button aria-label="다음 슬라이드" class="btn" id="nextBtn" type="button">다음</button>
+<button aria-label="전체 화면" class="btn" id="fullBtn" type="button">전체 화면</button>
+</div>
+<div aria-hidden="true" class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div class="counter" id="counter">1 / 15</div>
+</nav>
+<script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const progress = document.getElementById('progress');
+      const counter = document.getElementById('counter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const fullBtn = document.getElementById('fullBtn');
+      let current = 0;
+
+      function update() {
+        slides.forEach((slide, index) => {
+          slide.classList.toggle('active', index === current);
+        });
+        const total = slides.length;
+        const pct = total <= 1 ? 100 : ((current + 1) / total) * 100;
+        progress.style.width = pct + '%';
+        counter.textContent = (current + 1) + ' / ' + total;
+        document.title = '바이브 코딩 발표 자료 - ' + (current + 1) + '쪽';
+      }
+
+      function go(delta) {
+        current = Math.min(Math.max(current + delta, 0), slides.length - 1);
+        update();
+      }
+
+      function goTo(index) {
+        current = Math.min(Math.max(index, 0), slides.length - 1);
+        update();
+      }
+
+      function toggleFullscreen() {
+        const root = document.documentElement;
+        if (!document.fullscreenElement) {
+          if (root.requestFullscreen) root.requestFullscreen();
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+
+      prevBtn.addEventListener('click', () => go(-1));
+      nextBtn.addEventListener('click', () => go(1));
+      fullBtn.addEventListener('click', toggleFullscreen);
+
+      document.addEventListener('keydown', (event) => {
+        const key = event.key;
+        if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(key)) {
+          event.preventDefault();
+          go(1);
+        } else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(key)) {
+          event.preventDefault();
+          go(-1);
+        } else if (key === 'Home') {
+          event.preventDefault();
+          goTo(0);
+        } else if (key === 'End') {
+          event.preventDefault();
+          goTo(slides.length - 1);
+        } else if (key.toLowerCase() === 'f') {
+          event.preventDefault();
+          toggleFullscreen();
+        } else if (key === 'Escape') {
+          // 브라우저 기본 전체 화면 종료 동작을 유지합니다.
+        }
+      });
+
+      document.querySelector('.deck').addEventListener('click', (event) => {
+        if (event.target.closest('button') || event.target.closest('a')) return;
+        const x = event.clientX;
+        if (x > window.innerWidth * 0.18) go(1);
+        else go(-1);
+      });
+
+      let touchStartX = null;
+      document.addEventListener('touchstart', (event) => {
+        touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+      document.addEventListener('touchend', (event) => {
+        if (touchStartX === null) return;
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+        touchStartX = null;
+      }, { passive: true });
+
+      update();
+    })();
+  </script>
+</body>
+</html>
